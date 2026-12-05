@@ -24,3 +24,17 @@ header{overflow:hidden;background:radial-gradient(ellipse at 18% 0%,#51331d 0%,#
 article img.card-art{width:72px;height:auto;aspect-ratio:63/49;object-fit:contain;padding:0;border-radius:0;image-rendering:pixelated}
 
 nav a[aria-current="page"]{color:#ffcf83;text-decoration:underline;text-underline-offset:.3em}
+
+.reference-layout main{min-width:0}
+.reference-layout #card-preview{position:relative;inset:auto;float:none;z-index:auto}
+@media(min-width:900px){
+  .reference-layout{display:grid;grid-template-columns:minmax(0,66rem) minmax(12rem,16rem);max-width:83rem;gap:1rem;padding-right:1rem;margin:auto}
+  .reference-layout main{width:100%}
+  .preview-rail{position:sticky;top:1rem;align-self:start;padding-top:1rem}
+  .preview-rail #card-preview{width:min(100%,246px,53vh)}
+}
+@media(max-width:899px){
+  .reference-layout #card-preview{margin:.75rem auto;width:min(100%,210px)}
+  .preview-rail:empty{display:none}
+}
+@media print{.reference-layout{display:block}.preview-rail{display:none}}
