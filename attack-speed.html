@@ -1,4 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attack speed | 9 Kings</title><link rel="stylesheet" href="guide.css"><script>
+try {
+  if (!sessionStorage.getItem('9k-guide-header-seen')) {
+    sessionStorage.setItem('9k-guide-header-seen', '1');
+    document.documentElement.classList.add('header-intro');
+  }
+} catch {}
 const preference = window.matchMedia('(prefers-color-scheme: dark)');
 let override;
 try { override = localStorage.getItem('9k-theme'); } catch {}
