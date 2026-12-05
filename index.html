@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9 Kings | Combat reference</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf1e1;color:#21150d;font:1rem/1.55 system-ui,sans-serif}header{background:#21150d;color:#fff7e9;border-bottom:5px solid #fdb122}header>div,main{max-width:66rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem)}h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2.6rem,7vw,5rem);margin:.4rem 0 1rem}h2{font-size:2.4rem;margin:2rem 0 .5rem}h3{font-size:1.65rem}header small{color:#ffbe49}nav{display:flex;gap:.7rem 1.4rem;flex-wrap:wrap}a{color:#763b0b;text-underline-offset:.2em}header a{color:#fff1cf}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1rem}article{background:#fffcf6;border:1px solid #d9c4aa;border-top:3px solid #ce8818;padding:1rem}article img{float:right;object-fit:contain;image-rendering:pixelated;margin-left:.6rem}article h4{font-size:1.45rem;margin:0 0 .4rem}aside{border-left:4px solid #a75919;padding:.7rem 1rem;margin:1rem 0;background:#f4e4cb}.scroll{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;background:#fffcf6}td,th{text-align:left;padding:.5rem .7rem;border-bottom:1px solid #e1d4bf}th{background:#332317;color:white}tr:nth-child(even){background:#f4ead9}@media print{nav,[download]{display:none}article,tr{break-inside:avoid}}
+</style></head><body><header id="top"><div><small>9 KINGS / BUILD 26768399</small><h1>Combat reference</h1><nav><a href="#ench">Enchantments</a><a href="#rates">Attack speed</a><a href="#units">Units &amp; summons</a><a href="#towers">Towers</a><a href="#bases">Bases &amp; champions</a></nav></div></header><main><h2 id="ench">Enchantments</h2>
+<a download href="assets/9-Kings-Enchantment-Cheat-Sheet.pdf">Download PDF</a>
+<h3>Growth &amp; gold</h3>
+<p>Late-game baseline: 1E+9 max HP and damage, 31/s primary timer, 16 move speed.</p>
+<div class="grid">
+<article>
+<img src="assets/15002.png" alt="" width="64" height="64">
+<h4>Precision</h4>
+<strong>At capped damage: 0 needed</strong>
+<p>Each stack adds one base hit’s worth of damage to the opening attack. Three stacks give a 4× opener.</p>
+<p>Stop when the opening hit already reaches 1E+9.</p>
+</article>
+<article>
+<img src="assets/14965.png" alt="" width="64" height="64">
+<h4>Adrenaline</h4>
+<strong>At capped speed: 0 needed</strong>
+<p>Attack speed builds during battle. More stacks shorten the time it takes to reach the troop’s attack-speed cap.</p>
+<p>The bearer caps at 49 stacks. At full starting speed, extra stacks save no time.</p>
+</article>
+<article>
+<img src="assets/14992.png" alt="" width="64" height="64">
+<h4>Mantra</h4>
+<strong>3% per stack per level</strong>
+<p>When any plot gains a level, a bearer with 10 stacks gets a 1.30× HP boost. Each qualifying level triggers it again.</p>
+<p>Useful early. At capped HP, damage and attack speed, check whether crit chance still helps.</p>
+</article>
+<article>
+<img src="assets/14993.png" alt="" width="64" height="64">
+<h4>Midas Touch</h4>
+<strong>Gold rolls: 50 per kill</strong>
+<p>Each stack independently rolls a 2% chance for 1 gold on an eligible killing blow. Several rolls can pay on the same kill.</p>
+<p>At 50 stacks, average income is 1 gold per eligible kill.</p>
+</article>
+</div><aside>
+<strong>MIDAS TOUCH ON A PIERCING BOLT</strong>
+<p>50 stacks on a Ballista average 5 gold if one bolt kills five eligible enemies. If it kills one and strips Steel Coat from the other four, the average is 1 gold. At 50 stacks, the chance of at least one gold is 63.6% per eligible kill. Stack the plot that lands the most killing blows.</p>
+</aside>
+<h3>Survival</h3>
+<p>Reinforce builds an HP reserve. Steel Coat buys time for it to build.</p>
+<div class="grid">
+<article>
+<img src="assets/15015.png" alt="" width="64" height="64">
+<h4>Steel Coat</h4>
+<strong>Blocked hits: 99</strong>
+<p>Each stack blocks one incoming damage event, regardless of its size. The unit starts each battle with its available coats.</p>
+<p>A blocked hit consumes one coat. Small, frequent hits can strip them quickly.</p>
+</article>
+<article>
+<img src="assets/15007.png" alt="" width="64" height="64">
+<h4>Reinforce</h4>
+<strong>Heal per tick: 25 stacks</strong>
+<p>Each stack restores about 2% of max HP per tick. Healing tops out at 50% of max HP per tick and can fill current HP to 3× max.</p>
+<p>At 1E+9 max HP, a full tick can add 5E+8 current HP.</p>
+</article>
+<article>
+<img src="assets/14967.png" alt="" width="64" height="64">
+<h4>Carnage</h4>
+<strong>Damage: 10 stacks</strong>
+<p>On death, each stack deals 10% of bearer max HP as area damage. At 1E+9 max HP, 10 stacks cap the neutral hit.</p>
+<p>Bearer cap: 49. Stacks 11–49 add no blast radius. Carnage uses a separate radius setting.</p>
+</article>
+<article>
+<img src="assets/15012.png" alt="" width="64" height="64">
+<h4>Smite</h4>
+<strong>Damage: 10 on a 1E+9 hit</strong>
+<p>After a damaging hit, Smite sends a beam to a random eligible enemy. Reflected damage scales with the damage taken.</p>
+<p>10 stacks reach 1E+9 from a 1E+9 hit. The separate beam limit is 5 per side per frame.</p>
+</article>
+</div><aside>
+<strong>AT THE HP CEILING</strong>
+<p>A troop can have 1E+9 max HP and 3E+9 current HP from Reinforce. At full overheal, three unblocked 1E+9 hits would exhaust it, assuming neutral damage modifiers and no healing between hits. Steel Coat blocks hits before they reach that HP.</p>
+</aside>
+<h3>Damage &amp; control</h3>
+<p>Assume a 1E+9 killing hit, neutral incoming damage and the stock area multiplier of 1×.</p>
+<div class="grid">
+<article>
+<img src="assets/14984.png" alt="" width="64" height="64">
+<h4>Combustion</h4>
+<strong>Damage: 5 stacks | Radius: 49</strong>
+<p>A kill triggers the blast. At 5 stacks, 5 × 20% of a 1E+9 killing hit gives 1E+9 damage per target within a 1.4-unit radius.</p>
+<p>Stacks 6–49 widen the blast. At 49, radius reaches 5.8 units. Stack 50 adds nothing.</p>
+</article>
+<article>
+<img src="assets/15014.png" alt="" width="64" height="64">
+<h4>Static</h4>
+<strong>Chain length: 29 targets</strong>
+<p>At 29 stacks, lightning can reach 29 distinct targets. Each arc deals 9 base damage plus 1 for every stack above 29, before policy bonuses.</p>
+<p>For coat stripping, stop at 29. Stack 30 raises base arc damage to 10 with the same reach.</p>
+</article>
+<article>
+<img src="assets/14989.png" alt="" width="64" height="64">
+<h4>Frost</h4>
+<strong>Fast attacks: 1 | Movement: 10</strong>
+<p>At 1+ attacks/s, one received stack adds 20% to base delay. More stacks add no attack slow. One 10-stack hit floors walk speed at 0.001.</p>
+<p>Bearer cap: 1E+16. Hits add stacks to the target without a gameplay cap on its counter.</p>
+</article>
+<article>
+<img src="assets/15022.png" alt="" width="64" height="64">
+<h4>Poison Vial</h4>
+<strong>Poison per hit: 333 cards</strong>
+<p>Each application adds 3 poison power, up to 999 per hit. Repeated hits can leave more than 999 poison on an enemy.</p>
+<p>Each poison tick is one damage event and can strip one coat, regardless of accumulated stacks.</p>
+</article>
+</div><aside>
+<strong>COMBUSTION BY STACK COUNT</strong>
+<p>1 stack: 2E+8 damage in a 1.0-unit radius. 5 stacks: 1E+9 in a 1.4-unit radius. 49 stacks: 1E+9 in a 5.8-unit radius. Stock radius grows by 0.1 unit per extra stack. The area-size multiplier scales these distances. Each enemy caught takes one blast hit, so a wider blast can strip a coat from more enemies.</p>
+</aside>
+<h2 id="rates">Max hits per second</h2>
+<a download href="assets/9-Kings-Max-Hits-Per-Second.pdf">Download PDF</a>
+<div class=scroll><table><thead><tr><th>Primary timer</th><th>Maximum actions/s</th><th>Minimum delay</th></tr></thead><tbody><tr><td>Hourglass &amp; Reactor</td><td>9</td><td>111.11 ms</td></tr><tr><td>Troops</td><td>31</td><td>32.26 ms</td></tr><tr><td>Standard buildings</td><td>51</td><td>19.61 ms</td></tr></tbody></table></div>
+<p>A timer schedules an action. Count projectiles, enemies struck, summons and on-hit effects separately. The 99.999/s ceiling belongs to the tooltip. Use the combat cap to decide when more primary attack speed stops helping.</p>
+<div class="grid">
+<article>
+<img src="assets/14932.png" alt="" width="64" height="64">
+<h4>Hourglass</h4>
+<p>9 scheduled pulses/s at most. One pulse can hit several enemies.</p>
+</article>
+<article>
+<img src="assets/15029.png" alt="" width="64" height="64">
+<h4>Ballista</h4>
+<p>31 primary attacks/s at most. A piercing bolt can hit several enemies.</p>
+</article>
+<article>
+<img src="assets/14921.png" alt="" width="64" height="64">
+<h4>Converter</h4>
+<p>51/s on the building timer. Its attack-speed getter reads the summoned troop.</p>
+</article>
+<article>
+<img src="assets/14931.png" alt="" width="64" height="64">
+<h4>Great Hall</h4>
+<p>The displayed speed comes from the champion when one is available. Read it as a troop stat.</p>
+</article>
+</div>
+<aside>The shared scheduler adds up to 20% of the unfrozen base delay as random timing variation. Assuming continuous attacks and uniform draws, the 9/s timer averages about 8.18 actions/s. Travel, animation and finding a target can affect landed hits.</aside>
+<h3 id="units">Units &amp; summons</h3>
+<p>Base /s = 1 ÷ unboosted delay. The final column gives the primary timer ceiling. Special attacks, summons and death effects have their own triggers.</p>
+<div class=scroll><table><thead><tr><th>Unit</th><th>Starting delay (s)</th><th>Starting rate/s</th><th>Maximum/s</th></tr></thead><tbody><tr><td>Archer</td><td>1.6</td><td>0.62</td><td>31</td></tr><tr><td>Ballista</td><td>12</td><td>0.08</td><td>31</td></tr><tr><td>Boar</td><td>1.7</td><td>0.59</td><td>31</td></tr><tr><td>Bomber</td><td>1</td><td>1</td><td>31</td></tr><tr><td>Defender</td><td>1</td><td>1</td><td>31</td></tr><tr><td>Demon</td><td>2</td><td>0.5</td><td>31</td></tr><tr><td>Dragon</td><td>0.5</td><td>2</td><td>31</td></tr><tr><td>Dwarf</td><td>3.3</td><td>0.3</td><td>31</td></tr><tr><td>Elf</td><td>8.3</td><td>0.12</td><td>31</td></tr><tr><td>Executioner</td><td>0.75</td><td>1.33</td><td>31</td></tr><tr><td>Frog</td><td>1.4</td><td>0.71</td><td>31</td></tr><tr><td>Garrison</td><td>1</td><td>—</td><td>—</td></tr><tr><td>Ghost</td><td>1.5</td><td>0.67</td><td>31</td></tr><tr><td>Gigafunghi</td><td>2.1</td><td>0.48</td><td>31</td></tr><tr><td>Golem</td><td>5</td><td>0.2</td><td>31</td></tr><tr><td>Hound</td><td>2</td><td>0.5</td><td>31</td></tr><tr><td>Imp</td><td>1.4</td><td>0.71</td><td>31</td></tr><tr><td>Kid</td><td>1</td><td>1</td><td>31</td></tr><tr><td>Lab Rat</td><td>3</td><td>0.33</td><td>31</td></tr><tr><td>Leech</td><td>2</td><td>0.5</td><td>31</td></tr><tr><td>Meat Troll</td><td>2</td><td>0.5</td><td>31</td></tr><tr><td>Megaminion</td><td>1</td><td>1</td><td>31</td></tr><tr><td>Mercenary</td><td>1.8</td><td>0.56</td><td>31</td></tr><tr><td>Mob</td><td>3.2</td><td>0.31</td><td>31</td></tr><tr><td>Ogre</td><td>4.4</td><td>0.23</td><td>31</td></tr><tr><td>Orbiter</td><td>2.8</td><td>0.36</td><td>31</td></tr><tr><td>Paladin</td><td>4</td><td>0.25</td><td>31</td></tr><tr><td>Piercing Demon</td><td>2</td><td>0.5</td><td>31</td></tr><tr><td>Raptor</td><td>2</td><td>0.5</td><td>31</td></tr><tr><td>Replicator</td><td>2.1</td><td>0.48</td><td>31</td></tr><tr><td>Scapegoat</td><td>1</td><td>1</td><td>31</td></tr><tr><td>Shaman</td><td>5</td><td>0.2</td><td>31</td></tr><tr><td>Skeleton</td><td>1.4</td><td>0.71</td><td>31</td></tr><tr><td>Slime</td><td>1.4</td><td>0.71</td><td>31</td></tr><tr><td>Small Slime</td><td>1.4</td><td>0.71</td><td>31</td></tr><tr><td>Soldier</td><td>2</td><td>0.5</td><td>31</td></tr><tr><td>Sporeling</td><td>2.1</td><td>0.48</td><td>31</td></tr><tr><td>Thief</td><td>2.5</td><td>0.4</td><td>31</td></tr><tr><td>Trapper</td><td>2.5</td><td>0.4</td><td>31</td></tr><tr><td>Walls</td><td>100</td><td>—</td><td>—</td></tr><tr><td>Warlock</td><td>9</td><td>0.11</td><td>31</td></tr><tr><td>Warlord</td><td>3.2</td><td>0.31</td><td>31</td></tr><tr><td>Warper</td><td>17</td><td>0.06</td><td>31</td></tr><tr><td>Warper Minion</td><td>5</td><td>0.2</td><td>31</td></tr><tr><td>Wizard</td><td>5</td><td>0.2</td><td>31</td></tr></tbody></table></div>
+<p>Walls have an empty attack routine. Garrison is an internal template without an identified normal spawn. Dragon has a separate flight/contact routine. Warper’s entry covers its summoning attack; Warper Minion has its own timer.</p>
+<h3 id="towers">Towers</h3>
+<div class=scroll><table><thead><tr><th>Building</th><th>Maximum/s</th><th>Action or readout</th></tr></thead><tbody><tr><td>Hourglass</td><td>9</td><td>Board-wide pulse timer.</td></tr><tr><td>Reactor</td><td>9</td><td>Reactor activation timer.</td></tr><tr><td>Doomstower, Flametower</td><td>51</td><td>Tower attack; area or piercing can hit a crowd.</td></tr><tr><td>Scout Tower, Stronghold Tower</td><td>51</td><td>Primary attack timer.</td></tr><tr><td>Trebuchet</td><td>51</td><td>One attack can launch multiple stones.</td></tr><tr><td>Dispenser, Reflector</td><td>51</td><td>Primary timer when their attack is active.</td></tr><tr><td>Blacksmith</td><td>51</td><td>Conditional arrow attack when enabled by policy.</td></tr><tr><td>Converter</td><td>51</td><td>Building action; its speed display follows the summon.</td></tr><tr><td>Mangler, Spore</td><td>51</td><td>Building timer; primary readout follows the summon.</td></tr></tbody></table></div>
+<div class=scroll><table><thead><tr><th>Building</th><th>Maximum/s</th><th>Action or readout</th></tr></thead><tbody><tr><td>Cemetery, Demon’s Altar</td><td>31*</td><td>Summoned troop’s primary timer.</td></tr><tr><td>Dragon’s Den, Great Hall</td><td>31*</td><td>Dragon or champion template; special attacks vary.</td></tr><tr><td>Orchard, Repeater, Spire</td><td>51*</td><td>Building timer class; roots and rays act separately.</td></tr></tbody></table></div>
+<h4>Support and event plots</h4>
+<p>Amplifier, Beacon, Bone Pile, Camp, Cauldron, Codex, Concabulator, Farm, Forest, Gacha, Library, Portal, Quarry, Recycler, Shrine, Temple, Trashmaker, Vault, Wallmaker and Warehouse.</p>
+<p>Their building configurations share the 51/s class. Annual, placement, death and other event triggers keep their own cadence. A Farm at 51/s cannot produce 51 yearly triggers each second.</p>
+<p>* These are configuration or summon ceilings. Ray ticks, root hits, champion abilities and dragon contacts need their own timing measurements. Mangler and Spore also expose a separate secondary speed readout.</p>
+<h3 id="bases">Bases &amp; champions</h3>
+<div class=scroll><table><thead><tr><th>Base</th><th>Starting delay (s)</th><th>Maximum/s</th></tr></thead><tbody><tr><td>Bastion</td><td>4</td><td>51</td></tr><tr><td>Castle</td><td>2.8</td><td>51</td></tr><tr><td>Chaos</td><td>2.8</td><td>51</td></tr><tr><td>Citadel</td><td>1.5</td><td>51</td></tr><tr><td>Mothership</td><td>3.3</td><td>51</td></tr><tr><td>Pagoda</td><td>0.1</td><td>51</td></tr><tr><td>Palace</td><td>2.7</td><td>51</td></tr><tr><td>Special</td><td>2.8</td><td>51</td></tr><tr><td>Stronghold</td><td>3.9</td><td>51</td></tr><tr><td>Treant</td><td>7</td><td>51</td></tr></tbody></table></div>
+<div class=scroll><table><thead><tr><th>Champion template</th><th>Starting delay (s)</th><th>Maximum/s</th></tr></thead><tbody><tr><td>Blood</td><td>5.5</td><td>31</td></tr><tr><td>Chaos66</td><td>30</td><td>31</td></tr><tr><td>Chaos99</td><td>30</td><td>31</td></tr><tr><td>Greed</td><td>2.2</td><td>31</td></tr><tr><td>Joker</td><td>5</td><td>31</td></tr><tr><td>Nature</td><td>8</td><td>31</td></tr><tr><td>Nomads</td><td>0.1</td><td>31</td></tr><tr><td>Nothing</td><td>5</td><td>31</td></tr><tr><td>Progress</td><td>4</td><td>31</td></tr><tr><td>Spells</td><td>2.4</td><td>31</td></tr><tr><td>Stone</td><td>5.4</td><td>31</td></tr><tr><td>Time</td><td>2</td><td>31</td></tr><tr><td>ReverseBoss · Time</td><td>2</td><td>31</td></tr></tbody></table></div>
+<p>A capped champion can still lose time to its attack animation. The values above describe the primary timer. Champion-specific wind-ups, movement and target availability determine when a hit lands.</p>
+<p>Warlord uses the troop timer. Its card is a troop record with a 31/s ceiling. Palace and Treant use the 51/s base class. Warlord appears in the unit lookup on page 2.</p>
+<footer><a href="#top">Back to top</a></footer></main></body></html>
