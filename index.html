@@ -234,11 +234,7 @@ function openCard(btn){
   preview.style.top=Math.max(4,b.bottom+h+10<=innerHeight?b.bottom+6:b.top-h-6)+'px';
 }
 function target(e){
-  const link=e.target.closest('.card-link');
-  if(link)return link;
-  const owner=e.target.closest('tr,article');
-  const links=owner?.querySelectorAll('.card-link');
-  return links?.length===1?links[0]:null;
+  return e.target.closest('.card-link');
 }
 document.addEventListener('pointerover',e=>{const b=target(e);if(b&&e.pointerType==='mouse'&&!pinned)openCard(b)});
 document.addEventListener('pointerout',e=>{if(target(e)&&!pinned&&e.pointerType==='mouse'&&!preview.contains(e.relatedTarget))closeCard()});
