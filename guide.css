@@ -38,3 +38,12 @@ nav a[aria-current="page"]{color:#ffcf83;text-decoration:underline;text-underlin
   .preview-rail:empty{display:none}
 }
 @media print{.reference-layout{display:block}.preview-rail{display:none}}
+
+.hover-setting{display:inline-flex;align-items:center;gap:.45rem;margin-top:.75rem;color:#fff1cf;cursor:pointer}
+.hover-setting input{accent-color:#ffbe49}
+@media(min-width:900px){
+  .reference-layout .preview-rail #card-preview{
+    position:fixed;inset:auto;top:50%;translate:0 -50%;width:min(246px,22vw,53vh)
+  }
+}
+@media print{.hover-setting{display:none}}

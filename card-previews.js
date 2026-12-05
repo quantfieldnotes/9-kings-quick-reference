@@ -63,10 +63,23 @@ function openCard(btn){
   preview.hidden=false;
   btn.setAttribute('aria-expanded','true');
 }
+const hoverSetting=document.createElement('label');
+hoverSetting.className='hover-setting';
+const hoverToggle=document.createElement('input');
+hoverToggle.type='checkbox';
+hoverToggle.checked=true;
+const hoverKey='9k-card-hover';
+try { hoverToggle.checked=localStorage.getItem(hoverKey)!=='off'; } catch {}
+hoverSetting.append(hoverToggle,'Preview cards on hover');
+document.querySelector('header nav').after(hoverSetting);
+hoverToggle.addEventListener('change',()=>{
+  try { localStorage.setItem(hoverKey,hoverToggle.checked?'on':'off'); } catch {}
+  if(!hoverToggle.checked && !pinned)closeCard();
+});
 function target(e){
   return e.target.closest('.card-link');
 }
-document.addEventListener('pointerover',e=>{const b=target(e);if(wide.matches&&b&&e.pointerType==='mouse'&&!pinned)openCard(b)});
+document.addEventListener('pointerover',e=>{const b=target(e);if(hoverToggle.checked&&wide.matches&&b&&e.pointerType==='mouse'&&!pinned)openCard(b)});
 document.addEventListener('pointerout',e=>{if(target(e)&&!pinned&&e.pointerType==='mouse'&&!preview.contains(e.relatedTarget))closeCard()});
 preview.addEventListener('pointerleave',()=>{if(!pinned)closeCard()});
 document.addEventListener('focusin',e=>{const b=target(e);if(b)openCard(b);else closeCard()});
