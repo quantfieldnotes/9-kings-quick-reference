@@ -228,10 +228,23 @@ function openCard(btn){
   preview.querySelector('small').textContent=text
     ? from+text.replaceAll('{VAR1}','X').replaceAll('{VAR2}','Y')+(hasVariable?' (Variable card value.)':'')
     : 'No English card description found for this entry.';
+  preview.style.maxHeight='';preview.style.overflow='';
   preview.hidden=false;btn.setAttribute('aria-expanded','true');
   const b=btn.getBoundingClientRect(),w=preview.offsetWidth,h=preview.offsetHeight;
-  preview.style.left=Math.max(5,Math.min(b.left,innerWidth-w-8))+'px';
-  preview.style.top=Math.max(4,b.bottom+h+10<=innerHeight?b.bottom+6:b.top-h-6)+'px';
+  const gap=8;
+  let left=Math.max(gap,Math.min(b.left,innerWidth-w-gap));
+  let top=b.bottom+gap;
+  if(top+h>innerHeight-gap){
+    if(b.top>=h+2*gap) top=b.top-h-gap;
+    else {
+      if(b.right+gap+w<=innerWidth-gap) left=b.right+gap;
+      else if(b.left>=w+2*gap) left=b.left-w-gap;
+      else {preview.style.maxHeight=Math.max(60,Math.max(b.top,innerHeight-b.bottom)-2*gap)+'px';preview.style.overflow='auto';}
+      top=left>=b.right||left+w<=b.left?Math.max(gap,innerHeight-h-gap):b.top>innerHeight-b.bottom?b.top-preview.offsetHeight-gap:b.bottom+gap;
+    }
+  }
+  preview.style.left=left+'px';
+  preview.style.top=top+'px';
 }
 function target(e){
   return e.target.closest('.card-link');
