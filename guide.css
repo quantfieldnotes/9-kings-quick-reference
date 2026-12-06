@@ -22,7 +22,7 @@ article img{width:72px;height:72px;object-fit:contain;background:#231c18;border:
 header{overflow:hidden;background:radial-gradient(ellipse at 18% 0%,#51331d 0%,#251a13 43%,#17120f 85%);box-shadow:inset 0 -2px #7e4d17}
 @keyframes menu-enter{from{opacity:0;transform:translateY(6px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes crest-enter{from{opacity:0;transform:scale(1.15)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:no-preference){.header-intro header h1,.header-intro header nav{animation:menu-enter .45s cubic-bezier(.2,.75,.25,1) both;transform-origin:left center}.header-intro header nav{animation-delay:.08s}.header-intro .brand img{animation:crest-enter .6s ease-out both}#card-preview:not([hidden]){animation:menu-enter .14s ease-out both}}
+@media(prefers-reduced-motion:no-preference){.header-intro header h1{animation:menu-enter .45s cubic-bezier(.2,.75,.25,1) both;transform-origin:left center}.header-intro .brand img{animation:crest-enter .6s ease-out both}#card-preview:not([hidden]){animation:menu-enter .14s ease-out both}}
 article img.card-art{width:72px;height:auto;aspect-ratio:63/49;object-fit:contain;padding:0;border-radius:0;image-rendering:pixelated}
 
 nav a[aria-current="page"]{color:#ffcf83;text-decoration:underline;text-underline-offset:.3em}
@@ -39,3 +39,12 @@ nav a[aria-current="page"]{color:#ffcf83;text-decoration:underline;text-underlin
 @media print{.reference-layout{display:block}.preview-rail{display:none}}
 
 #theme .mode-icon{display:grid;place-items:center;font-size:1.35rem}td,output{font-variant-numeric:tabular-nums}input,select{font-family:inherit}
+
+@keyframes reference-enter{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .page-intro main{animation:reference-enter .28s ease-out backwards}
+  .header-intro header nav a,.page-intro:not(.header-intro) header nav a[aria-current="page"]{animation:reference-enter .23s ease-out backwards}
+  .header-intro header nav a:nth-child(n+3){animation-delay:.04s}
+  .header-intro header nav a:nth-child(n+5){animation-delay:.08s}
+  .header-intro header nav a:nth-child(n+7){animation-delay:.12s}
+}
