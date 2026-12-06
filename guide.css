@@ -68,3 +68,12 @@ nav a[aria-current="page"]{color:#ffcf83;text-decoration:underline;text-underlin
 .support-equation{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding:1rem;background:var(--tint);font-size:1.2rem}.support-panel aside{margin-bottom:0}
 @media(max-width:600px){.support-flow,.support-metrics{grid-template-columns:1fr}.support-panel h3{font-size:1.7rem}.support-panel{padding:1rem}}
 @media print{.support-panel{break-inside:avoid}.support-jumps{display:none}}
+
+/* Shareable mechanic sections. */
+.section-shortcuts{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1rem 0 1.5rem}
+.section-shortcuts a{display:inline-flex;align-items:center;min-height:44px}
+.linked-heading{scroll-margin-top:1.5rem}
+.linked-heading>a{color:inherit;text-decoration:none}
+.linked-heading>a:hover,.linked-heading>a:focus-visible{text-decoration:underline}
+.section-marker{color:var(--link);font-size:.8em;white-space:nowrap}
+.linked-heading:target{border-left:3px solid var(--link);padding-left:.6rem}
