@@ -18,17 +18,23 @@ function renderThemeIcon(container, dark, changed) {
   function ray(start, end, at) {
     return `<path d="${end}" opacity="${motion ? 0 : 1}">${show(at,1)}${animate('d',start,end,at,0.2)}</path>`;
   }
-  const rays = dark
-    ? `<path d="${spokes}${diagonal}" opacity="${motion ? 1 : 0}">${animate('opacity',1,0,0,0.4)}</path>`
-    : ray('M12 19v1M19 12h1M12 5v-1M5 12h-1',spokes,0.4)
-      + ray('M17 17l0.5 0.5M17 7l0.5 -0.5M7 7l-0.5 -0.5M7 17l-0.5 0.5',diagonal,0.6);
-  const stars = dark ? [star1,star2].map((d,i) =>
-    `<path d="${d}" opacity="${motion ? 0 : 1}">${animate('opacity',0,1,0.4+i*0.4,0.4)}</path>`).join('') : '';
-  container.innerHTML = `<svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
-    <defs><mask id="theme-disc"><path fill="white" d="${dark ? disc : circle}">${animate('d',dark ? circle : disc,dark ? disc : circle,0,0.4)}</path>
-    <path fill="black" d="${dark ? notch : clear}">${animate('d',dark ? clear : notch,dark ? notch : clear,0,0.4)}</path></mask></defs>
-    <path d="M0 0h24v24H0z" mask="url(#theme-disc)" opacity="${dark && !motion ? 0 : 1}">${dark ? show(0.4,0) : ''}</path>
-    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${rays}</g>
-    ${dark ? `<path d="${crescent}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity="${motion ? 0 : 1}">${show(0.4,1)}</path>${stars}` : ''}</svg>`;
+  const svg = '<svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">';
+  const stroke = 'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  if (dark) {
+    const stars = [star1,star2].map((d,i) =>
+      `<path d="${d}" opacity="${motion ? 0 : 1}">${animate('opacity',0,1,0.4+i*0.4,0.4)}</path>`).join('');
+    container.innerHTML = `${svg}
+      <defs><mask id="theme-disc"><path fill="white" d="${disc}">${animate('d',circle,disc,0,0.4)}</path>
+      <path fill="black" d="${notch}">${animate('d',clear,notch,0,0.4)}</path></mask></defs>
+      <path d="M0 0h24v24H0z" mask="url(#theme-disc)" opacity="${motion ? 1 : 0}">${show(0.4,0)}</path>
+      <path fill="none" ${stroke} d="${spokes}${diagonal}" opacity="${motion ? 1 : 0}">${animate('opacity',1,0,0,0.4)}</path>
+      <path d="${crescent}" ${stroke} opacity="${motion ? 0 : 1}">${show(0.4,1)}</path>${stars}</svg>`;
+  } else {
+    const risingSun = circle.replace('M12 6', 'M12 26');
+    container.innerHTML = `${svg}<g ${stroke}>
+      <path fill="currentColor" d="${circle}">${animate('d',risingSun,circle,0,0.6)}</path>
+      <g fill="none">${ray('M12 19v1M19 12h1M12 5v-1M5 12h-1',spokes,0.7)}
+      ${ray('M17 17l0.5 0.5M17 7l0.5 -0.5M7 7l-0.5 -0.5M7 17l-0.5 0.5',diagonal,0.9)}</g></g></svg>`;
+  }
   if (motion) container.firstElementChild.setCurrentTime(0);
 }
