@@ -29,25 +29,16 @@ nav a[aria-current="page"]{color:#ffcf83;text-decoration:underline;text-underlin
 
 .reference-layout main{min-width:0}
 .reference-layout #card-preview{position:relative;inset:auto;float:none;z-index:auto}
-@media(min-width:900px){
-  .reference-layout.hover-enabled{display:grid;grid-template-columns:minmax(12rem,16rem) minmax(0,66rem);grid-template-areas:"preview content";max-width:83rem;gap:1rem;padding-left:1rem;margin:auto}
-  .reference-layout main{width:100%;grid-area:content}
-  .preview-rail{grid-area:preview;position:sticky;top:1rem;align-self:start;padding-top:1rem}
-  .preview-rail #card-preview{width:min(100%,246px,53vh)}
-}
-@media(max-width:899px){
-  .reference-layout #card-preview{margin:.75rem auto;width:min(100%,210px)}
-  .preview-rail:empty{display:none}
+.reference-layout main #card-preview{margin:.75rem auto;width:min(100%,210px)}
+@media(min-width:92rem){
+  .preview-rail{position:fixed;left:1rem;top:50%;transform:translateY(-50%);width:min(246px,calc((100% - 66rem)/2 - 2rem),53vh)}
+  .reference-layout .preview-rail #card-preview{width:100%}
 }
 @media print{.reference-layout{display:block}.preview-rail{display:none}}
 
 .hover-setting{display:inline-flex;align-items:center;gap:.45rem;margin-top:.75rem;color:#fff1cf;cursor:pointer}
 .hover-setting input{accent-color:#ffbe49}
-@media(min-width:900px){
-  .reference-layout .preview-rail #card-preview{
-    position:fixed;inset:auto;top:50%;translate:0 -50%;width:min(246px,22vw,53vh)
-  }
-}
+@media(max-width:91.999rem){.hover-setting{display:none}}
 @media print{.hover-setting{display:none}}
 
 .reference-layout:not(.hover-enabled) .preview-rail{display:none}

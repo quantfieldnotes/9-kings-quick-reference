@@ -8,7 +8,7 @@ const rail=document.createElement('div');
 rail.className='preview-rail';
 layout.append(main,rail);
 rail.append(preview);
-const wide=matchMedia('(min-width: 900px)');
+const wide=matchMedia('(min-width: 92rem)');
 let active=null,pinned=false;
 const previewRow=document.createElement('tr');
 const previewCell=previewRow.insertCell();
@@ -85,7 +85,7 @@ function target(e){
 document.addEventListener('pointerover',e=>{const b=target(e);if(hoverToggle.checked&&wide.matches&&b&&e.pointerType==='mouse'&&!pinned)openCard(b)});
 document.addEventListener('pointerout',e=>{if(target(e)&&!pinned&&e.pointerType==='mouse'&&!preview.contains(e.relatedTarget))closeCard()});
 preview.addEventListener('pointerleave',()=>{if(!pinned)closeCard()});
-document.addEventListener('focusin',e=>{const b=target(e);if(b)openCard(b);else closeCard()});
+document.addEventListener('focusin',e=>{const b=target(e);if(b && hoverToggle.checked && wide.matches)openCard(b);else closeCard()});
 document.addEventListener('click',e=>{const b=target(e);if(!b){if(!preview.contains(e.target))closeCard();return}if(active===b&&pinned){closeCard();return}openCard(b);pinned=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
 wide.addEventListener('change',()=>{if(active)placePreview(active)});
