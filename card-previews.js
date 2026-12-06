@@ -14,7 +14,7 @@ const previewRow=document.createElement('tr');
 const previewCell=previewRow.insertCell();
 function placePreview(btn){
   const row=btn.closest('tr');
-  const useRail=wide.matches && hoverToggle.checked;
+  const useRail=wide.matches;
   if(!useRail && row){
     previewCell.colSpan=row.cells.length;
     row.after(previewRow);
@@ -64,28 +64,13 @@ function openCard(btn){
   preview.hidden=false;
   btn.setAttribute('aria-expanded','true');
 }
-const hoverSetting=document.createElement('label');
-hoverSetting.className='hover-setting';
-const hoverToggle=document.createElement('input');
-hoverToggle.type='checkbox';
-hoverToggle.checked=true;
-const hoverKey='9k-card-hover';
-try { hoverToggle.checked=localStorage.getItem(hoverKey)!=='off'; } catch {}
-layout.classList.toggle('hover-enabled',hoverToggle.checked);
-hoverSetting.append(hoverToggle,'Preview cards on hover');
-document.querySelector('header nav').after(hoverSetting);
-hoverToggle.addEventListener('change',()=>{
-  try { localStorage.setItem(hoverKey,hoverToggle.checked?'on':'off'); } catch {}
-  closeCard();
-  layout.classList.toggle('hover-enabled',hoverToggle.checked);
-});
 function target(e){
   return e.target.closest('.card-link');
 }
-document.addEventListener('pointerover',e=>{const b=target(e);if(hoverToggle.checked&&wide.matches&&b&&e.pointerType==='mouse'&&!pinned)openCard(b)});
+document.addEventListener('pointerover',e=>{const b=target(e);if(wide.matches&&b&&e.pointerType==='mouse'&&!pinned)openCard(b)});
 document.addEventListener('pointerout',e=>{if(target(e)&&!pinned&&e.pointerType==='mouse'&&!preview.contains(e.relatedTarget))closeCard()});
 preview.addEventListener('pointerleave',()=>{if(!pinned)closeCard()});
-document.addEventListener('focusin',e=>{const b=target(e);if(b && hoverToggle.checked && wide.matches)openCard(b);else closeCard()});
+document.addEventListener('focusin',e=>{const b=target(e);if(b && wide.matches)openCard(b);else closeCard()});
 document.addEventListener('click',e=>{const b=target(e);if(!b){if(!preview.contains(e.target))closeCard();return}if(active===b&&pinned){closeCard();return}openCard(b);pinned=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
 wide.addEventListener('change',()=>{if(active)placePreview(active)});

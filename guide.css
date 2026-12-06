@@ -37,12 +37,4 @@ nav a[aria-current="page"]{color:#ffcf83;text-decoration:underline;text-underlin
 }
 @media print{.reference-layout{display:block}.preview-rail{display:none}}
 
-.hover-setting{display:inline-flex;align-items:center;gap:.45rem;margin-top:.75rem;color:#fff1cf;cursor:pointer}
-.hover-setting input{accent-color:#ffbe49}
-@media(max-width:91.999rem){.hover-setting{display:none}}
-@media print{.hover-setting{display:none}}
-
-.reference-layout:not(.hover-enabled) .preview-rail{display:none}
-.reference-layout:not(.hover-enabled) main #card-preview{width:min(100%,210px);margin:.75rem auto}
-
 #theme .mode-icon{display:grid;place-items:center;font-size:1.35rem}td,output{font-variant-numeric:tabular-nums}input,select{font-family:inherit}
