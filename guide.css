@@ -33,6 +33,7 @@ nav a[aria-current="page"]{color:#ffcf83;text-decoration:underline;text-underlin
 @media(min-width:92rem){
   /* Align with the content inside the centered 66rem main and its 3rem desktop padding. */
   .preview-rail{--table-left:calc((100% - 66rem)/2 + 3rem);position:fixed;right:calc(100% - var(--table-left) + 8px);top:50%;transform:translateY(-50%);width:min(246px,calc(var(--table-left) - 16px),53vh)}
+  .preview-rail.on-right{left:calc(100% - var(--table-left) + 8px);right:auto}
   .reference-layout .preview-rail #card-preview{width:100%}
 }
 @media print{.reference-layout{display:block}.preview-rail{display:none}}

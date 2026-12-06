@@ -15,6 +15,10 @@ const previewCell=previewRow.insertCell();
 function placePreview(btn){
   const row=btn.closest('tr');
   const useRail=wide.matches;
+  if(useRail){
+    const bounds=btn.getBoundingClientRect();
+    rail.classList.toggle('on-right',bounds.left+bounds.width/2>document.documentElement.clientWidth/2);
+  }
   if(!useRail && row){
     previewCell.colSpan=row.cells.length;
     row.after(previewRow);
