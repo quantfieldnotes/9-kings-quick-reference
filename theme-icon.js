@@ -30,11 +30,12 @@ function renderThemeIcon(container, dark, changed) {
       <path fill="none" ${stroke} d="${spokes}${diagonal}" opacity="${motion ? 1 : 0}">${animate('opacity',1,0,0,0.4)}</path>
       <path d="${crescent}" ${stroke} opacity="${motion ? 0 : 1}">${show(0.4,1)}</path>${stars}</svg>`;
   } else {
-    const risingSun = circle.replace('M12 6', 'M12 26');
+    const sun = 'M12 7c2.76 0 5 2.24 5 5c0 2.76 -2.24 5 -5 5c-2.76 0 -5 -2.24 -5 -5c0 -2.76 2.24 -5 5 -5Z';
     container.innerHTML = `${svg}<g ${stroke}>
-      <path fill="currentColor" d="${circle}">${animate('d',risingSun,circle,0,0.6)}</path>
-      <g fill="none">${ray('M12 19v1M19 12h1M12 5v-1M5 12h-1',spokes,0.7)}
-      ${ray('M17 17l0.5 0.5M17 7l0.5 -0.5M7 7l-0.5 -0.5M7 17l-0.5 0.5',diagonal,0.9)}</g></g></svg>`;
+      <path fill="currentColor" fill-opacity="${motion ? 0 : 1}" stroke-dasharray="34" d="${sun}">
+      ${animate('stroke-dashoffset',34,0,0,0.4)}${animate('fill-opacity',0,1,0.5,0.4)}</path>
+      <g fill="none">${ray('M12 19v1M19 12h1M12 5v-1M5 12h-1',spokes,1)}
+      ${ray('M17 17l0.5 0.5M17 7l0.5 -0.5M7 7l-0.5 -0.5M7 17l-0.5 0.5',diagonal,1.2)}</g></g></svg>`;
   }
   if (motion) container.firstElementChild.setCurrentTime(0);
 }
