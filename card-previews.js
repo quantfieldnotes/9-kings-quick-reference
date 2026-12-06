@@ -14,12 +14,13 @@ const previewRow=document.createElement('tr');
 const previewCell=previewRow.insertCell();
 function placePreview(btn){
   const row=btn.closest('tr');
-  if(!wide.matches && row){
+  const useRail=wide.matches && hoverToggle.checked;
+  if(!useRail && row){
     previewCell.colSpan=row.cells.length;
     row.after(previewRow);
     previewCell.append(preview);
   }else{
-    const host=wide.matches ? rail : (btn.closest('article') || btn.parentElement);
+    const host=useRail ? rail : (btn.closest('article') || btn.parentElement);
     if(preview.parentElement!==host)host.append(preview);
     previewRow.remove();
   }
@@ -70,11 +71,13 @@ hoverToggle.type='checkbox';
 hoverToggle.checked=true;
 const hoverKey='9k-card-hover';
 try { hoverToggle.checked=localStorage.getItem(hoverKey)!=='off'; } catch {}
+layout.classList.toggle('hover-enabled',hoverToggle.checked);
 hoverSetting.append(hoverToggle,'Preview cards on hover');
 document.querySelector('header nav').after(hoverSetting);
 hoverToggle.addEventListener('change',()=>{
   try { localStorage.setItem(hoverKey,hoverToggle.checked?'on':'off'); } catch {}
-  if(!hoverToggle.checked && !pinned)closeCard();
+  closeCard();
+  layout.classList.toggle('hover-enabled',hoverToggle.checked);
 });
 function target(e){
   return e.target.closest('.card-link');
