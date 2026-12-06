@@ -50,3 +50,21 @@ nav a[aria-current="page"]{color:#ffcf83;text-decoration:underline;text-underlin
 }
 
 @keyframes tab-pop{0%{opacity:0;transform:translateY(6px) scale(.86)}70%{opacity:1;transform:translateY(-1px) scale(1.045)}100%{opacity:1;transform:none}}
+
+/* Reference layout: labels stay atomic; explanations may wrap. */
+.icon-label{display:inline-flex;align-items:center;gap:.4em;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.icon-legend th:first-child,.icon-legend td:first-child{width:1%;min-width:10.5rem;white-space:nowrap}
+.icon-legend td{vertical-align:top}.icon-legend th:nth-child(2){min-width:18rem}
+.support-intro{max-width:48rem}.support-jumps{gap:.5rem;margin:1.5rem 0 2rem}
+.support-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .85rem;border:1px solid var(--rule);background:var(--card);border-radius:4px;text-decoration:none;font-weight:650}
+.support-panel{margin:1.5rem 0;padding:clamp(1rem,3vw,1.75rem);border:1px solid var(--rule);border-top:3px solid #ce8818;background:var(--card);scroll-margin-top:1.5rem}
+.support-panel h3{font-size:2rem;margin:.3rem 0 .7rem}.support-eyebrow{font-size:.78rem;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:var(--link)}
+.support-takeaway{font-size:1.15rem;font-weight:650;margin:.5rem 0 1.3rem}.support-panel p{max-width:70ch}
+.support-flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}.support-flow li,.support-metrics>div{padding:1rem;background:var(--tint);border:1px solid var(--rule)}
+.support-flow span,.support-metrics span{display:block;font-size:.88rem}.support-flow strong{display:block;margin-top:.3rem}
+.support-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}.support-facts p{margin:.2rem 0}
+.support-metrics{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1rem 0}.support-metrics strong{display:block;font-size:1.4rem;color:var(--link)}
+.support-panel details{margin-top:1.25rem;border-top:1px solid var(--rule);padding-top:.8rem}.support-panel summary{cursor:pointer;font-weight:650;padding:.4rem 0;min-height:44px}.support-panel details[open] summary{margin-bottom:.7rem}
+.support-equation{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding:1rem;background:var(--tint);font-size:1.2rem}.support-panel aside{margin-bottom:0}
+@media(max-width:600px){.support-flow,.support-metrics{grid-template-columns:1fr}.support-panel h3{font-size:1.7rem}.support-panel{padding:1rem}}
+@media print{.support-panel{break-inside:avoid}.support-jumps{display:none}}
