@@ -138,5 +138,26 @@ document.addEventListener('DOMContentLoaded', () => {
 <strong>COMBUSTION BY STACK COUNT</strong>
 <p>At 1 stack, the blast deals 2E+8 damage in a 1-unit radius. Each additional stack adds 0.1 unit through stack 49, before area-size modifiers. Each enemy caught can lose one Steel Coat.</p>
 </aside>
+<section id="magic-bricks"><h3>Magic Bricks and towers</h3>
+<p>Magic Bricks gives you 3 cards drawn from 7 enchantments: Midas Touch, Poison Vial, Static, Adrenaline, Frost, Combustion and Mantra. Enchantments you obtain elsewhere use the same placement rules.</p>
+<div class="scroll"><table><thead><tr><th>Enchantment</th><th>Building targets after Magic Bricks</th></tr></thead><tbody>
+<tr><td>Adrenaline, Combustion, Frost, Midas Touch, Poison Vial, Precision, Smite, Static</td><td>Converter, Demon Altar, Dispenser, Dragon Den, Flametower, Great Hall, Hourglass, Mangler, Mycelium, Obelisk, Orchard, Reactor, Reflector, Scout Tower, Stronghold Tower and Trebuchet.</td></tr>
+<tr><td>Steel Coat, Carnage</td><td>Reactor only.</td></tr>
+<tr><td>Reinforce</td><td>Cemetery, Converter, Demon Altar, Mangler and Reactor.</td></tr>
+<tr><td>Mantra</td><td>All buildings in the first row except Stronghold Tower. Also Cemetery, Repeater, Spire and Wallmaker. Stronghold Tower has its boost-receiving flag disabled.</td></tr>
+</tbody></table></div>
+<p>Placement and combat have separate checks. For example, Hourglass checks Frost, Poison Vial and Static on targets hit by a pulse. Converter checks those same effects on its attack target before spawning a converted troop. A successful cast on a summoning building alone does not establish which effects its summons inherit.</p></section>
+<section id="warlord-enchantments"><h3>Enchanting a base through Warlord</h3>
+<p>Randomify can turn a base into Warlord. In that form, the base qualifies as a troop for all 12 enchantments on this page, even without Magic Bricks. When Randomify changes it again, the game restores the plot’s recorded enchantments. A Palace or Treant uses its own attack routine and a separate target for incoming multiplayer damage.</p>
+<div class="scroll"><table><thead><tr><th>Stored enchantment</th><th>After changing Warlord into a building base</th></tr></thead><tbody>
+<tr><td>Steel Coat, Reinforce, Smite, Carnage</td><td>The exposed multiplayer base starts with 0 Steel Coat charges, 0 Reinforce healing, 0 Smite power and 0 explosion power. Even 99 stored coats give that target 0 starting charges.</td></tr>
+<tr><td>Poison Vial</td><td>Confirmed on Palace beam and Treant grass hits. Castle, Citadel, Bastion and Mothership also call the poison effect in their attack code.</td></tr>
+<tr><td>Combustion, Midas Touch</td><td>Palace beams and Treant grass pass both stack counts into the target’s damage routine. Combustion still needs a qualifying kill. Midas Touch still needs its gold roll.</td></tr>
+<tr><td>Precision</td><td>The shared base attack routine reads the opening-hit multiplier when it calculates damage. At the damage ceiling it adds 0 damage to an already capped hit.</td></tr>
+<tr><td>Mantra</td><td>Stored Mantra participates in the kingdom level-up handler. Qualifying level gains add persistent plot boosts, including after the transformation.</td></tr>
+<tr><td>Adrenaline</td><td>The standard base auto-attack timer uses its own configured delay. Its combat update skips the troop update that ramps attack speed. No troop-style speed increase is established for that timer.</td></tr>
+<tr><td>Frost, Static</td><td>The exposed target starts with 0 Frost and 0 Static power. Whether an outgoing hit applies either effect depends on that base’s attack routine. A working Palace or Treant trigger for either effect has yet to be verified.</td></tr>
+</tbody></table></div>
+<p>Checked against Steam build 26957174. The placement table uses the game’s card definitions and spell target checks. The transformation table follows the snapshot restore, attack and exposed-base routines.</p></section>
 <footer><a href="#top">Back to top</a></footer></main><aside hidden id="card-preview" aria-label="Card preview"><img alt=""><strong></strong><img class="type-badge" alt=""><small></small></aside>
 <script src="card-previews.js?v=preview-left-4"></script></body></html>
